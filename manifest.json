@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Sravanth MCQ Solver (Basic)",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting", "tabs"],
+  "host_permissions": [
+    "https://api-inference.huggingface.co/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["tesseract.min.js", "content.js"]
+    }
+  ],
+  "commands": {
+    "solve-mcq": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "Solve MCQ"
+    }
+  }
+}
